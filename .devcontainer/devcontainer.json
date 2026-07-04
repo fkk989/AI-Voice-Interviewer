@@ -1,0 +1,61 @@
+{
+  "name": "ai-interviewer",
+  "dockerComposeFile": ["docker-compose.yml"],
+  "service": "workspace",
+  "runServices": [
+    "workspace",
+    "server",
+    "client",
+    "valkey",
+    "vector-db",
+    "mongodb",
+    "neo4j"
+  ],
+  "workspaceFolder": "/workspaces/ai-interviewer",
+  "shutdownAction": "stopCompose",
+  "remoteUser": "root",
+
+  "forwardPorts": [
+    "server:8080",
+    "client:3000",
+    "valkey:6379",
+    "vector-db:6333",
+    "mongodb:27017",
+    "neo4j:7474",
+    "neo4j:7687"
+  ],
+  "portsAttributes": {
+    "8080": {
+      "label": "Node API"
+    },
+    "3000": {
+      "label": "React App (Vite)"
+    },
+    "6379": {
+      "label": "Valkey"
+    },
+    "6333": {
+      "label": "Qdrant"
+    },
+    "27017": {
+      "label": "MongoDB"
+    },
+    "7474": {
+      "label": "Neo4j Browser"
+    },
+    "7687": {
+      "label": "Neo4j Bolt"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-azuretools.vscode-docker",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  }
+}

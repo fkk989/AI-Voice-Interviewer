@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+
+    "paths": {
+      "@app/*": ["./src/app/*"],
+      "@models/*": ["./src/models/*"],
+      "@middleware/*": ["./src/middleware/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@clients/*": ["./src/clients/*"],
+      "@config/*": ["./src/config/*"],
+      "@websocket/*": ["./src/websocket/*"],
+      "@orchestrator/*": ["./src/orchestrator/*"],
+      "@prompts/*": ["./src/prompts/*"]
+    }
+  },
+  "include": ["src", "src/shared/types"]
+}
